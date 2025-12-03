@@ -1,0 +1,1012 @@
+2025-12-03 21:12:33.243 +05:30 [WRN] No store type was specified for the decimal property 'Salary' on entity type 'EmployeeSalary'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-12-03 21:12:34.008 +05:30 [WRN] No store type was specified for the decimal property 'Salary' on entity type 'EmployeeSalary'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-12-03 21:16:53.119 +05:30 [WRN] No store type was specified for the decimal property 'Salary' on entity type 'EmployeeSalary'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-12-03 21:16:59.207 +05:30 [WRN] No store type was specified for the decimal property 'Salary' on entity type 'EmployeeSalary'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-12-03 21:17:01.634 +05:30 [INF] Executed DbCommand (2,343ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+CREATE DATABASE [EmpManageDB];
+2025-12-03 21:17:02.163 +05:30 [INF] Executed DbCommand (527ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+IF SERVERPROPERTY('EngineEdition') <> 5
+BEGIN
+    ALTER DATABASE [EmpManageDB] SET READ_COMMITTED_SNAPSHOT ON;
+END;
+2025-12-03 21:17:02.196 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-12-03 21:17:02.314 +05:30 [INF] Executed DbCommand (35ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [__EFMigrationsHistory] (
+    [MigrationId] nvarchar(150) NOT NULL,
+    [ProductVersion] nvarchar(32) NOT NULL,
+    CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+);
+2025-12-03 21:17:02.315 +05:30 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-12-03 21:17:02.336 +05:30 [INF] Executed DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-12-03 21:17:02.380 +05:30 [INF] Executed DbCommand (40ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-12-03 21:17:02.399 +05:30 [INF] Applying migration '20251203154238_InitialCreate'.
+2025-12-03 21:17:02.466 +05:30 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Employees] (
+    [EmployeeId] int NOT NULL IDENTITY,
+    [Name] nvarchar(100) NOT NULL,
+    [SSN] nvarchar(11) NOT NULL,
+    [DOB] datetime2 NOT NULL,
+    [Address] nvarchar(200) NOT NULL,
+    [City] nvarchar(50) NOT NULL,
+    [State] nvarchar(50) NOT NULL,
+    [Zip] nvarchar(10) NOT NULL,
+    [Phone] nvarchar(10) NOT NULL,
+    [JoinDate] datetime2 NOT NULL,
+    [ExitDate] datetime2 NULL,
+    CONSTRAINT [PK_Employees] PRIMARY KEY ([EmployeeId])
+);
+2025-12-03 21:17:02.473 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EmployeeSalaries] (
+    [EmployeeSalaryId] int NOT NULL IDENTITY,
+    [EmployeeId] int NOT NULL,
+    [Title] nvarchar(100) NOT NULL,
+    [Salary] decimal(18,2) NOT NULL,
+    [FromDate] datetime2 NOT NULL,
+    [ToDate] datetime2 NULL,
+    CONSTRAINT [PK_EmployeeSalaries] PRIMARY KEY ([EmployeeSalaryId]),
+    CONSTRAINT [FK_EmployeeSalaries_Employees_EmployeeId] FOREIGN KEY ([EmployeeId]) REFERENCES [Employees] ([EmployeeId]) ON DELETE CASCADE
+);
+2025-12-03 21:17:02.491 +05:30 [INF] Executed DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EmployeeSalaries_EmployeeId] ON [EmployeeSalaries] ([EmployeeId]);
+2025-12-03 21:17:02.511 +05:30 [INF] Executed DbCommand (20ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20251203154238_InitialCreate', N'8.0.22');
+2025-12-03 21:55:59.329 +05:30 [WRN] No store type was specified for the decimal property 'Salary' on entity type 'EmployeeSalary'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-12-03 21:55:59.543 +05:30 [WRN] No store type was specified for the decimal property 'Salary' on entity type 'EmployeeSalary'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-12-03 21:56:15.127 +05:30 [WRN] No store type was specified for the decimal property 'Salary' on entity type 'EmployeeSalary'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-12-03 21:56:18.221 +05:30 [WRN] No store type was specified for the decimal property 'Salary' on entity type 'EmployeeSalary'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-12-03 21:56:19.536 +05:30 [INF] Executed DbCommand (1,225ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+CREATE DATABASE [EmpManageDB];
+2025-12-03 21:56:19.673 +05:30 [INF] Executed DbCommand (134ms) [Parameters=[], CommandType='"Text"', CommandTimeout='60']
+IF SERVERPROPERTY('EngineEdition') <> 5
+BEGIN
+    ALTER DATABASE [EmpManageDB] SET READ_COMMITTED_SNAPSHOT ON;
+END;
+2025-12-03 21:56:19.694 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-12-03 21:56:19.802 +05:30 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [__EFMigrationsHistory] (
+    [MigrationId] nvarchar(150) NOT NULL,
+    [ProductVersion] nvarchar(32) NOT NULL,
+    CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+);
+2025-12-03 21:56:19.803 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-12-03 21:56:19.817 +05:30 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-12-03 21:56:19.833 +05:30 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-12-03 21:56:19.846 +05:30 [INF] Applying migration '20251203162603_InitialCreate'.
+2025-12-03 21:56:19.889 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [Employees] (
+    [EmployeeId] int NOT NULL IDENTITY,
+    [Name] nvarchar(100) NOT NULL,
+    [SSN] nvarchar(11) NOT NULL,
+    [DOB] datetime2 NOT NULL,
+    [Address] nvarchar(200) NOT NULL,
+    [City] nvarchar(50) NOT NULL,
+    [State] nvarchar(50) NOT NULL,
+    [Zip] nvarchar(10) NOT NULL,
+    [Phone] nvarchar(10) NOT NULL,
+    [JoinDate] datetime2 NOT NULL,
+    [ExitDate] datetime2 NULL,
+    CONSTRAINT [PK_Employees] PRIMARY KEY ([EmployeeId])
+);
+2025-12-03 21:56:19.893 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE TABLE [EmployeeSalaries] (
+    [EmployeeSalaryId] int NOT NULL IDENTITY,
+    [EmployeeId] int NOT NULL,
+    [Title] nvarchar(100) NOT NULL,
+    [Salary] decimal(18,2) NOT NULL,
+    [FromDate] datetime2 NOT NULL,
+    [ToDate] datetime2 NULL,
+    CONSTRAINT [PK_EmployeeSalaries] PRIMARY KEY ([EmployeeSalaryId]),
+    CONSTRAINT [FK_EmployeeSalaries_Employees_EmployeeId] FOREIGN KEY ([EmployeeId]) REFERENCES [Employees] ([EmployeeId]) ON DELETE CASCADE
+);
+2025-12-03 21:56:19.900 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+CREATE INDEX [IX_EmployeeSalaries_EmployeeId] ON [EmployeeSalaries] ([EmployeeId]);
+2025-12-03 21:56:19.909 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20251203162603_InitialCreate', N'8.0.22');
+2025-12-03 22:04:30.698 +05:30 [WRN] The ASP.NET Core developer certificate is not trusted. For information about trusting the ASP.NET Core developer certificate, see https://aka.ms/aspnet/https-trust-dev-cert.
+2025-12-03 22:04:31.050 +05:30 [INF] Now listening on: https://localhost:7187
+2025-12-03 22:04:31.050 +05:30 [INF] Now listening on: http://localhost:5195
+2025-12-03 22:04:31.389 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:04:31.389 +05:30 [INF] Hosting environment: Development
+2025-12-03 22:04:31.389 +05:30 [INF] Content root path: E:\Learning\EmpManagement\EmployeeManagement.API
+2025-12-03 22:04:36.719 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7187/swagger - null null
+2025-12-03 22:04:37.028 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7187/swagger - 301 0 null 318.4495ms
+2025-12-03 22:04:37.038 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7187/swagger/index.html - null null
+2025-12-03 22:04:37.169 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7187/swagger/index.html - 200 null text/html;charset=utf-8 131.5315ms
+2025-12-03 22:04:37.194 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7187/swagger/swagger-ui.css - null null
+2025-12-03 22:04:37.208 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7187/swagger/swagger-ui-bundle.js - null null
+2025-12-03 22:04:37.210 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7187/swagger/swagger-ui-standalone-preset.js - null null
+2025-12-03 22:04:37.213 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7187/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-03 22:04:37.214 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7187/_vs/browserLink - null null
+2025-12-03 22:04:37.264 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7187/_framework/aspnetcore-browser-refresh.js - 200 16529 application/javascript; charset=utf-8 50.6623ms
+2025-12-03 22:04:37.337 +05:30 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A'
+2025-12-03 22:04:37.337 +05:30 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A'
+2025-12-03 22:04:37.342 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7187/swagger/swagger-ui-standalone-preset.js - 200 230280 text/javascript 132.5484ms
+2025-12-03 22:04:37.342 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7187/swagger/swagger-ui.css - 200 152034 text/css 148.1385ms
+2025-12-03 22:04:37.390 +05:30 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A'
+2025-12-03 22:04:37.390 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7187/swagger/swagger-ui-bundle.js - 200 1456926 text/javascript 182.4526ms
+2025-12-03 22:04:37.470 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7187/_vs/browserLink - 200 null text/javascript; charset=UTF-8 256.2988ms
+2025-12-03 22:04:37.703 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7187/swagger/v1/swagger.json - null null
+2025-12-03 22:04:37.730 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7187/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 27.6374ms
+2025-12-03 22:04:37.742 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7187/swagger/favicon-32x32.png - null null
+2025-12-03 22:04:37.743 +05:30 [INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A'
+2025-12-03 22:04:37.743 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7187/swagger/favicon-32x32.png - 200 628 image/png 1.2359ms
+2025-12-03 22:13:16.612 +05:30 [INF] Now listening on: http://localhost:5195
+2025-12-03 22:13:16.766 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:13:16.766 +05:30 [INF] Hosting environment: Development
+2025-12-03 22:13:16.766 +05:30 [INF] Content root path: E:\Learning\EmpManagement\EmployeeManagement.API
+2025-12-03 22:13:17.458 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger - null null
+2025-12-03 22:13:17.707 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger - 301 0 null 260.195ms
+2025-12-03 22:13:17.710 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger/index.html - null null
+2025-12-03 22:13:17.819 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger/index.html - 200 null text/html;charset=utf-8 109.1355ms
+2025-12-03 22:13:17.830 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger/swagger-ui.css - null null
+2025-12-03 22:13:17.833 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger/swagger-ui-standalone-preset.js - null null
+2025-12-03 22:13:17.833 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger/swagger-ui-bundle.js - null null
+2025-12-03 22:13:17.882 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-03 22:13:17.884 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/_vs/browserLink - null null
+2025-12-03 22:13:17.925 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/_framework/aspnetcore-browser-refresh.js - 200 16529 application/javascript; charset=utf-8 41.5633ms
+2025-12-03 22:13:17.992 +05:30 [INF] Sending file. Request path: '/swagger-ui.css'. Physical path: 'N/A'
+2025-12-03 22:13:17.992 +05:30 [INF] Sending file. Request path: '/swagger-ui-standalone-preset.js'. Physical path: 'N/A'
+2025-12-03 22:13:17.997 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger/swagger-ui.css - 200 152034 text/css 166.4338ms
+2025-12-03 22:13:17.997 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger/swagger-ui-standalone-preset.js - 200 230280 text/javascript 163.7702ms
+2025-12-03 22:13:18.007 +05:30 [INF] Sending file. Request path: '/swagger-ui-bundle.js'. Physical path: 'N/A'
+2025-12-03 22:13:18.007 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger/swagger-ui-bundle.js - 200 1456926 text/javascript 174.5652ms
+2025-12-03 22:13:18.026 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/_vs/browserLink - 200 null text/javascript; charset=UTF-8 142.0381ms
+2025-12-03 22:13:18.334 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger/v1/swagger.json - null null
+2025-12-03 22:13:18.354 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 20.2682ms
+2025-12-03 22:13:18.364 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger/favicon-32x32.png - null null
+2025-12-03 22:13:18.365 +05:30 [INF] Sending file. Request path: '/favicon-32x32.png'. Physical path: 'N/A'
+2025-12-03 22:13:18.366 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger/favicon-32x32.png - 200 628 image/png 1.4425ms
+2025-12-03 22:16:24.328 +05:30 [INF] Now listening on: http://localhost:5195
+2025-12-03 22:16:24.504 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:16:24.505 +05:30 [INF] Hosting environment: Development
+2025-12-03 22:16:24.505 +05:30 [INF] Content root path: E:\Learning\EmpManagement\EmployeeManagement.API
+2025-12-03 22:16:25.022 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger/index.html - null null
+2025-12-03 22:16:25.471 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger/index.html - 200 null text/html;charset=utf-8 462.734ms
+2025-12-03 22:16:25.522 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/_vs/browserLink - null null
+2025-12-03 22:16:25.522 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-03 22:16:25.527 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/_framework/aspnetcore-browser-refresh.js - 200 16529 application/javascript; charset=utf-8 4.4449ms
+2025-12-03 22:16:25.578 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/_vs/browserLink - 200 null text/javascript; charset=UTF-8 56.0082ms
+2025-12-03 22:16:25.866 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger/v1/swagger.json - null null
+2025-12-03 22:16:25.885 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 19.6026ms
+2025-12-03 22:25:01.024 +05:30 [INF] Now listening on: http://localhost:5195
+2025-12-03 22:25:02.242 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:25:02.242 +05:30 [INF] Hosting environment: Development
+2025-12-03 22:25:02.242 +05:30 [INF] Content root path: E:\Learning\EmpManagement\EmployeeManagement.API
+2025-12-03 22:25:03.150 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger/index.html - null null
+2025-12-03 22:25:04.327 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger/index.html - 200 null text/html;charset=utf-8 1213.0493ms
+2025-12-03 22:25:04.345 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-03 22:25:04.354 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/_framework/aspnetcore-browser-refresh.js - 200 16529 application/javascript; charset=utf-8 9.2109ms
+2025-12-03 22:25:04.381 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/_vs/browserLink - null null
+2025-12-03 22:25:04.474 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/_vs/browserLink - 200 null text/javascript; charset=UTF-8 92.6185ms
+2025-12-03 22:25:04.631 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5195/swagger/v1/swagger.json - null null
+2025-12-03 22:25:04.658 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5195/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 27.5834ms
+2025-12-03 22:33:40.344 +05:30 [INF] Now listening on: http://localhost:5038
+2025-12-03 22:33:41.138 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:33:41.139 +05:30 [INF] Hosting environment: Development
+2025-12-03 22:33:41.139 +05:30 [INF] Content root path: E:\Learning\EmpManagement\EmployeeManagement.API
+2025-12-03 22:33:41.680 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/swagger/index.html - null null
+2025-12-03 22:33:42.385 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/swagger/index.html - 200 null text/html;charset=utf-8 733.4271ms
+2025-12-03 22:33:42.450 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-03 22:33:42.450 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/_vs/browserLink - null null
+2025-12-03 22:33:42.456 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/_framework/aspnetcore-browser-refresh.js - 200 16529 application/javascript; charset=utf-8 5.578ms
+2025-12-03 22:33:42.541 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/_vs/browserLink - 200 null text/javascript; charset=UTF-8 90.7717ms
+2025-12-03 22:33:42.650 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/swagger/v1/swagger.json - null null
+2025-12-03 22:33:42.674 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 23.8988ms
+2025-12-03 22:42:53.461 +05:30 [INF] Now listening on: http://localhost:5038
+2025-12-03 22:42:54.419 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:42:54.420 +05:30 [INF] Hosting environment: Development
+2025-12-03 22:42:54.420 +05:30 [INF] Content root path: E:\Learning\EmpManagement\EmployeeManagement.API
+2025-12-03 22:42:55.122 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/swagger/index.html - null null
+2025-12-03 22:42:55.895 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/swagger/index.html - 200 null text/html;charset=utf-8 807.4683ms
+2025-12-03 22:42:55.960 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-03 22:42:55.970 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/_vs/browserLink - null null
+2025-12-03 22:42:55.982 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/_framework/aspnetcore-browser-refresh.js - 200 16529 application/javascript; charset=utf-8 22.2808ms
+2025-12-03 22:42:56.137 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/_vs/browserLink - 200 null text/javascript; charset=UTF-8 166.8113ms
+2025-12-03 22:42:56.271 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/swagger/v1/swagger.json - null null
+2025-12-03 22:42:56.305 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 33.4616ms
+2025-12-03 22:43:00.217 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - null null
+2025-12-03 22:43:00.227 +05:30 [WRN] Failed to determine the https port for redirect.
+2025-12-03 22:43:00.268 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:00.327 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:04.495 +05:30 [WRN] No store type was specified for the decimal property 'Salary' on entity type 'EmployeeSalary'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-12-03 22:43:04.977 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:11.799 +05:30 [INF] Executed DbCommand (557ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:12.682 +05:30 [INF] Executed DbCommand (440ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:13.010 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:13.038 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:13.229 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 12890.5065ms
+2025-12-03 22:43:13.230 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:13.260 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - 200 null application/json; charset=utf-8 13043.456ms
+2025-12-03 22:43:29.698 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=lokesh&page=1&pageSize=10 - null null
+2025-12-03 22:43:29.703 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:29.704 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:29.859 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:30.036 +05:30 [INF] Executed DbCommand (97ms) [Parameters=[@__searchString_0_contains='?' (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+WHERE [e].[Name] LIKE @__searchString_0_contains ESCAPE N'\' OR EXISTS (
+    SELECT 1
+    FROM [EmployeeSalaries] AS [e0]
+    WHERE [e].[EmployeeId] = [e0].[EmployeeId] AND [e0].[Title] LIKE @__searchString_0_contains ESCAPE N'\')
+2025-12-03 22:43:30.109 +05:30 [INF] Executed DbCommand (41ms) [Parameters=[@__searchString_0_contains='?' (Size = 100), @__p_1='?' (DbType = Int32), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e1].[EmployeeSalaryId], [e1].[EmployeeId], [e1].[FromDate], [e1].[Salary], [e1].[Title], [e1].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    WHERE [e].[Name] LIKE @__searchString_0_contains ESCAPE N'\' OR EXISTS (
+        SELECT 1
+        FROM [EmployeeSalaries] AS [e0]
+        WHERE [e].[EmployeeId] = [e0].[EmployeeId] AND [e0].[Title] LIKE @__searchString_0_contains ESCAPE N'\')
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_1 ROWS FETCH NEXT @__p_2 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e1] ON [t].[EmployeeId] = [e1].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:30.110 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:30.112 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:30.112 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 408.3593ms
+2025-12-03 22:43:30.113 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:30.114 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=lokesh&page=1&pageSize=10 - 200 null application/json; charset=utf-8 416.4922ms
+2025-12-03 22:43:33.869 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=david&page=1&pageSize=10 - null null
+2025-12-03 22:43:33.870 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:33.870 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:33.916 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:33.960 +05:30 [INF] Executed DbCommand (30ms) [Parameters=[@__searchString_0_contains='?' (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+WHERE [e].[Name] LIKE @__searchString_0_contains ESCAPE N'\' OR EXISTS (
+    SELECT 1
+    FROM [EmployeeSalaries] AS [e0]
+    WHERE [e].[EmployeeId] = [e0].[EmployeeId] AND [e0].[Title] LIKE @__searchString_0_contains ESCAPE N'\')
+2025-12-03 22:43:33.988 +05:30 [INF] Executed DbCommand (26ms) [Parameters=[@__searchString_0_contains='?' (Size = 100), @__p_1='?' (DbType = Int32), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e1].[EmployeeSalaryId], [e1].[EmployeeId], [e1].[FromDate], [e1].[Salary], [e1].[Title], [e1].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    WHERE [e].[Name] LIKE @__searchString_0_contains ESCAPE N'\' OR EXISTS (
+        SELECT 1
+        FROM [EmployeeSalaries] AS [e0]
+        WHERE [e].[EmployeeId] = [e0].[EmployeeId] AND [e0].[Title] LIKE @__searchString_0_contains ESCAPE N'\')
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_1 ROWS FETCH NEXT @__p_2 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e1] ON [t].[EmployeeId] = [e1].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:33.993 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:33.993 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:33.994 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 123.4048ms
+2025-12-03 22:43:33.994 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:33.995 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=david&page=1&pageSize=10 - 200 null application/json; charset=utf-8 126.1201ms
+2025-12-03 22:43:36.603 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=david&page=1&pageSize=50 - null null
+2025-12-03 22:43:36.603 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:36.603 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:36.605 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:36.622 +05:30 [INF] Executed DbCommand (16ms) [Parameters=[@__searchString_0_contains='?' (Size = 100)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+WHERE [e].[Name] LIKE @__searchString_0_contains ESCAPE N'\' OR EXISTS (
+    SELECT 1
+    FROM [EmployeeSalaries] AS [e0]
+    WHERE [e].[EmployeeId] = [e0].[EmployeeId] AND [e0].[Title] LIKE @__searchString_0_contains ESCAPE N'\')
+2025-12-03 22:43:36.713 +05:30 [INF] Executed DbCommand (90ms) [Parameters=[@__searchString_0_contains='?' (Size = 100), @__p_1='?' (DbType = Int32), @__p_2='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e1].[EmployeeSalaryId], [e1].[EmployeeId], [e1].[FromDate], [e1].[Salary], [e1].[Title], [e1].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    WHERE [e].[Name] LIKE @__searchString_0_contains ESCAPE N'\' OR EXISTS (
+        SELECT 1
+        FROM [EmployeeSalaries] AS [e0]
+        WHERE [e].[EmployeeId] = [e0].[EmployeeId] AND [e0].[Title] LIKE @__searchString_0_contains ESCAPE N'\')
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_1 ROWS FETCH NEXT @__p_2 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e1] ON [t].[EmployeeId] = [e1].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:36.717 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:36.717 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:36.718 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 114.5267ms
+2025-12-03 22:43:36.718 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:36.719 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=david&page=1&pageSize=50 - 200 null application/json; charset=utf-8 116.0209ms
+2025-12-03 22:43:39.110 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - null null
+2025-12-03 22:43:39.111 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:39.111 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:39.114 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:39.122 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:39.139 +05:30 [INF] Executed DbCommand (17ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:39.141 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:39.142 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:39.142 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 30.1404ms
+2025-12-03 22:43:39.142 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:39.143 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - 200 null application/json; charset=utf-8 32.8088ms
+2025-12-03 22:43:41.532 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=50 - null null
+2025-12-03 22:43:41.533 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:41.533 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:41.534 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:41.542 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:41.554 +05:30 [INF] Executed DbCommand (11ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:41.565 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:41.565 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:41.566 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 33.0605ms
+2025-12-03 22:43:41.566 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:41.566 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=50 - 200 null application/json; charset=utf-8 34.2844ms
+2025-12-03 22:43:44.087 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=2&pageSize=50 - null null
+2025-12-03 22:43:44.088 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:44.088 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:44.091 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:44.100 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:44.155 +05:30 [INF] Executed DbCommand (23ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_0 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:44.159 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:44.159 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:44.160 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 72.1438ms
+2025-12-03 22:43:44.160 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:44.161 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=2&pageSize=50 - 200 null application/json; charset=utf-8 73.3792ms
+2025-12-03 22:43:47.352 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=3&pageSize=50 - null null
+2025-12-03 22:43:47.353 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:47.353 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:47.355 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:47.361 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:47.373 +05:30 [INF] Executed DbCommand (11ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:47.374 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:47.375 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:47.375 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 22.0276ms
+2025-12-03 22:43:47.375 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:47.375 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=3&pageSize=50 - 200 null application/json; charset=utf-8 23.6149ms
+2025-12-03 22:43:50.412 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=2&pageSize=50 - null null
+2025-12-03 22:43:50.412 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:50.412 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:50.414 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:50.422 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:50.442 +05:30 [INF] Executed DbCommand (19ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_0 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:50.450 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:50.451 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:50.452 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 39.2065ms
+2025-12-03 22:43:50.452 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:50.452 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=2&pageSize=50 - 200 null application/json; charset=utf-8 40.7047ms
+2025-12-03 22:43:51.472 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=50 - null null
+2025-12-03 22:43:51.473 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:51.473 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:51.475 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:51.486 +05:30 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:51.513 +05:30 [INF] Executed DbCommand (16ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:51.516 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:51.517 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:51.518 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 44.6128ms
+2025-12-03 22:43:51.518 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:51.518 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=50 - 200 null application/json; charset=utf-8 45.6785ms
+2025-12-03 22:43:53.485 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - null null
+2025-12-03 22:43:53.486 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:53.486 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:53.488 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:53.496 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:53.516 +05:30 [INF] Executed DbCommand (17ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:53.517 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:53.517 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:53.518 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 31.9744ms
+2025-12-03 22:43:53.518 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:53.518 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - 200 null application/json; charset=utf-8 33.2804ms
+2025-12-03 22:43:55.608 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=6&pageSize=10 - null null
+2025-12-03 22:43:55.609 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:55.610 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:55.613 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:55.618 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:55.632 +05:30 [INF] Executed DbCommand (13ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:55.633 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:55.633 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:55.633 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 23.169ms
+2025-12-03 22:43:55.633 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:55.634 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=6&pageSize=10 - 200 null application/json; charset=utf-8 25.9252ms
+2025-12-03 22:43:56.567 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=9&pageSize=10 - null null
+2025-12-03 22:43:56.568 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:56.568 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:56.569 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:56.578 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:56.595 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:56.597 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:56.597 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:56.598 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 29.6104ms
+2025-12-03 22:43:56.598 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:56.598 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=9&pageSize=10 - 200 null application/json; charset=utf-8 30.7045ms
+2025-12-03 22:43:57.717 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=11&pageSize=10 - null null
+2025-12-03 22:43:57.717 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:57.717 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:57.719 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:57.724 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:57.740 +05:30 [INF] Executed DbCommand (16ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:57.741 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:57.742 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:57.743 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 25.978ms
+2025-12-03 22:43:57.744 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:57.745 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=11&pageSize=10 - 200 null application/json; charset=utf-8 27.7544ms
+2025-12-03 22:43:59.791 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - null null
+2025-12-03 22:43:59.791 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:59.791 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:43:59.793 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:43:59.804 +05:30 [INF] Executed DbCommand (10ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:43:59.822 +05:30 [INF] Executed DbCommand (16ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:43:59.823 +05:30 [INF] Fetching all employees
+2025-12-03 22:43:59.823 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:43:59.823 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 32.0861ms
+2025-12-03 22:43:59.824 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:43:59.824 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - 200 null application/json; charset=utf-8 33.9977ms
+2025-12-03 22:44:01.921 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=11&pageSize=10 - null null
+2025-12-03 22:44:01.922 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:01.923 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:01.925 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:01.935 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:01.946 +05:30 [INF] Executed DbCommand (10ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:01.947 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:01.948 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:01.948 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 25.3844ms
+2025-12-03 22:44:01.948 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:01.949 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=11&pageSize=10 - 200 null application/json; charset=utf-8 27.6923ms
+2025-12-03 22:44:03.144 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=10&pageSize=10 - null null
+2025-12-03 22:44:03.144 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:03.144 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:03.147 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:03.155 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:03.169 +05:30 [INF] Executed DbCommand (12ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:03.171 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:03.171 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:03.172 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 27.041ms
+2025-12-03 22:44:03.172 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:03.172 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=10&pageSize=10 - 200 null application/json; charset=utf-8 28.6927ms
+2025-12-03 22:44:04.265 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=9&pageSize=10 - null null
+2025-12-03 22:44:04.265 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:04.265 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:04.268 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:04.275 +05:30 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:04.290 +05:30 [INF] Executed DbCommand (13ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:04.295 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:04.296 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:04.296 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 30.8267ms
+2025-12-03 22:44:04.296 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:04.297 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=9&pageSize=10 - 200 null application/json; charset=utf-8 32.2548ms
+2025-12-03 22:44:04.976 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=8&pageSize=10 - null null
+2025-12-03 22:44:04.976 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:04.976 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:04.979 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:04.988 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:05.004 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:05.005 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:05.006 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:05.006 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 29.9273ms
+2025-12-03 22:44:05.006 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:05.006 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=8&pageSize=10 - 200 null application/json; charset=utf-8 31.2816ms
+2025-12-03 22:44:05.490 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=7&pageSize=10 - null null
+2025-12-03 22:44:05.490 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:05.490 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:05.494 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:05.502 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:05.520 +05:30 [INF] Executed DbCommand (16ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:05.521 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:05.521 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:05.522 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 31.0511ms
+2025-12-03 22:44:05.522 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:05.522 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=7&pageSize=10 - 200 null application/json; charset=utf-8 32.0459ms
+2025-12-03 22:44:06.619 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=8&pageSize=10 - null null
+2025-12-03 22:44:06.619 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:06.620 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:06.622 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:06.639 +05:30 [INF] Executed DbCommand (16ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:06.655 +05:30 [INF] Executed DbCommand (15ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:06.656 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:06.656 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:06.657 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 36.6732ms
+2025-12-03 22:44:06.657 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:06.662 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=8&pageSize=10 - 200 null application/json; charset=utf-8 43.1612ms
+2025-12-03 22:44:07.789 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=9&pageSize=10 - null null
+2025-12-03 22:44:07.790 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:07.790 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:07.795 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:07.806 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:07.823 +05:30 [INF] Executed DbCommand (11ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:07.824 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:07.825 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:07.826 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 36.2413ms
+2025-12-03 22:44:07.827 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:07.828 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=9&pageSize=10 - 200 null application/json; charset=utf-8 38.5118ms
+2025-12-03 22:44:08.453 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=10&pageSize=10 - null null
+2025-12-03 22:44:08.453 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:08.454 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:08.456 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:08.489 +05:30 [INF] Executed DbCommand (32ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:08.514 +05:30 [INF] Executed DbCommand (23ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:08.515 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:08.515 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:08.515 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 61.77ms
+2025-12-03 22:44:08.516 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:08.516 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=10&pageSize=10 - 200 null application/json; charset=utf-8 63.108ms
+2025-12-03 22:44:08.796 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=11&pageSize=10 - null null
+2025-12-03 22:44:08.797 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:08.797 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:08.798 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:08.805 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:08.823 +05:30 [INF] Executed DbCommand (17ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:08.825 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:08.826 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:08.827 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 29.9795ms
+2025-12-03 22:44:08.827 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:08.828 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=11&pageSize=10 - 200 null application/json; charset=utf-8 31.2318ms
+2025-12-03 22:44:11.843 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=7&pageSize=10 - null null
+2025-12-03 22:44:11.843 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:11.843 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:11.844 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:11.850 +05:30 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:11.861 +05:30 [INF] Executed DbCommand (11ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:11.864 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:11.864 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:11.864 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 20.8959ms
+2025-12-03 22:44:11.864 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:11.865 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=7&pageSize=10 - 200 null application/json; charset=utf-8 21.8052ms
+2025-12-03 22:44:13.970 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=5&pageSize=10 - null null
+2025-12-03 22:44:13.970 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:13.971 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:13.973 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:13.981 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:13.992 +05:30 [INF] Executed DbCommand (11ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:13.995 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:13.995 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:13.995 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 24.4541ms
+2025-12-03 22:44:13.995 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:13.996 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=5&pageSize=10 - 200 null application/json; charset=utf-8 25.6711ms
+2025-12-03 22:44:15.046 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=4&pageSize=10 - null null
+2025-12-03 22:44:15.047 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:15.047 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:15.048 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:15.052 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:15.055 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:15.056 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:15.057 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:15.057 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 10.3627ms
+2025-12-03 22:44:15.057 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:15.058 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=4&pageSize=10 - 200 null application/json; charset=utf-8 11.233ms
+2025-12-03 22:44:15.641 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - null null
+2025-12-03 22:44:15.642 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:15.643 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:15.645 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:15.650 +05:30 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:15.656 +05:30 [INF] Executed DbCommand (3ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:15.659 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:15.660 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:15.660 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 17.4383ms
+2025-12-03 22:44:15.660 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:15.661 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - 200 null application/json; charset=utf-8 19.2799ms
+2025-12-03 22:44:18.328 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/titlelist - null null
+2025-12-03 22:44:18.328 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetTitleSalaryList (EmployeeManagement.API)'
+2025-12-03 22:44:18.337 +05:30 [INF] Route matched with {action = "GetTitleSalaryList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[EmployeeManagement.API.DTOs.TitleSalaryDto]]] GetTitleSalaryList() on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:18.514 +05:30 [INF] Executed DbCommand (73ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [e].[Title], MIN([e].[Salary]) AS [MinSalary], MAX([e].[Salary]) AS [MaxSalary]
+FROM [EmployeeSalaries] AS [e]
+GROUP BY [e].[Title]
+2025-12-03 22:44:18.529 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[EmployeeManagement.API.DTOs.TitleSalaryDto, EmployeeManagement.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-03 22:44:18.533 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetTitleSalaryList (EmployeeManagement.API) in 195.4561ms
+2025-12-03 22:44:18.533 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetTitleSalaryList (EmployeeManagement.API)'
+2025-12-03 22:44:18.533 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/titlelist - 200 null application/json; charset=utf-8 205.6319ms
+2025-12-03 22:44:26.670 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - null null
+2025-12-03 22:44:26.671 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:26.671 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:44:26.673 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:44:26.676 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:44:26.679 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:44:26.680 +05:30 [INF] Fetching all employees
+2025-12-03 22:44:26.680 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:44:26.681 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 9.6097ms
+2025-12-03 22:44:26.681 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:44:26.681 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - 200 null application/json; charset=utf-8 10.7172ms
+2025-12-03 22:47:31.720 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/swagger/index.html - null null
+2025-12-03 22:47:31.741 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/swagger/index.html - 200 null text/html;charset=utf-8 20.5071ms
+2025-12-03 22:47:31.801 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/_vs/browserLink - null null
+2025-12-03 22:47:31.829 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/_framework/aspnetcore-browser-refresh.js - null null
+2025-12-03 22:47:31.830 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/_framework/aspnetcore-browser-refresh.js - 200 16529 application/javascript; charset=utf-8 0.5889ms
+2025-12-03 22:47:31.890 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/_vs/browserLink - 200 null text/javascript; charset=UTF-8 88.6037ms
+2025-12-03 22:47:32.563 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/swagger/v1/swagger.json - null null
+2025-12-03 22:47:32.580 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 17.6778ms
+2025-12-03 22:50:35.697 +05:30 [INF] Request starting HTTP/1.1 POST http://localhost:5038/api/employeeapi/add - application/json; charset=utf-8 null
+2025-12-03 22:50:35.702 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.AddEmployee (EmployeeManagement.API)'
+2025-12-03 22:50:35.722 +05:30 [INF] Route matched with {action = "AddEmployee", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AddEmployee(EmployeeManagement.API.DTOs.EmployeeDto) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:50:37.813 +05:30 [INF] Executed DbCommand (111ms) [Parameters=[@__employee_SSN_0='?' (Size = 11)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Employees] AS [e]
+        WHERE [e].[SSN] = @__employee_SSN_0) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2025-12-03 22:50:38.461 +05:30 [WRN] Savepoints are disabled because Multiple Active Result Sets (MARS) is enabled. If 'SaveChanges' fails, then the transaction cannot be automatically rolled back to a known clean state. Instead, the transaction should be rolled back by the application before retrying 'SaveChanges'. See https://go.microsoft.com/fwlink/?linkid=2149338 for more information and examples. To identify the code which triggers this warning, call 'ConfigureWarnings(w => w.Throw(SqlServerEventId.SavepointsDisabledBecauseOfMARS))'.
+2025-12-03 22:50:38.540 +05:30 [INF] Executed DbCommand (67ms) [Parameters=[@p0='?' (Size = 200), @p1='?' (Size = 50), @p2='?' (DbType = DateTime2), @p3='?' (DbType = DateTime2), @p4='?' (DbType = DateTime2), @p5='?' (Size = 100), @p6='?' (Size = 10), @p7='?' (Size = 11), @p8='?' (Size = 50), @p9='?' (Size = 10)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [Employees] ([Address], [City], [DOB], [ExitDate], [JoinDate], [Name], [Phone], [SSN], [State], [Zip])
+OUTPUT INSERTED.[EmployeeId]
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9);
+2025-12-03 22:50:38.772 +05:30 [INF] Executed DbCommand (110ms) [Parameters=[@p10='?' (DbType = Int32), @p11='?' (DbType = DateTime2), @p12='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p13='?' (Size = 100), @p14='?' (DbType = DateTime2), @p15='?' (DbType = Int32), @p16='?' (DbType = DateTime2), @p17='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p18='?' (Size = 100), @p19='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+MERGE [EmployeeSalaries] USING (
+VALUES (@p10, @p11, @p12, @p13, @p14, 0),
+(@p15, @p16, @p17, @p18, @p19, 1)) AS i ([EmployeeId], [FromDate], [Salary], [Title], [ToDate], _Position) ON 1=0
+WHEN NOT MATCHED THEN
+INSERT ([EmployeeId], [FromDate], [Salary], [Title], [ToDate])
+VALUES (i.[EmployeeId], i.[FromDate], i.[Salary], i.[Title], i.[ToDate])
+OUTPUT INSERTED.[EmployeeSalaryId], i._Position;
+2025-12-03 22:50:38.835 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeDto'.
+2025-12-03 22:50:38.849 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.AddEmployee (EmployeeManagement.API) in 3126.7226ms
+2025-12-03 22:50:38.849 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.AddEmployee (EmployeeManagement.API)'
+2025-12-03 22:50:38.850 +05:30 [INF] Request finished HTTP/1.1 POST http://localhost:5038/api/employeeapi/add - 200 null application/json; charset=utf-8 3153.3341ms
+2025-12-03 22:50:38.885 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - null null
+2025-12-03 22:50:38.888 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:50:38.899 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:50:38.903 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:50:38.912 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:50:38.940 +05:30 [INF] Executed DbCommand (9ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:50:38.942 +05:30 [INF] Fetching all employees
+2025-12-03 22:50:38.942 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:50:38.944 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 44.9082ms
+2025-12-03 22:50:38.945 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:50:38.945 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - 200 null application/json; charset=utf-8 59.7559ms
+2025-12-03 22:50:41.976 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=11&pageSize=10 - null null
+2025-12-03 22:50:41.976 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:50:41.977 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:50:41.979 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:50:41.985 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:50:41.999 +05:30 [INF] Executed DbCommand (6ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:50:42.000 +05:30 [INF] Fetching all employees
+2025-12-03 22:50:42.001 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:50:42.001 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 24.5977ms
+2025-12-03 22:50:42.001 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:50:42.002 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=11&pageSize=10 - 200 null application/json; charset=utf-8 26.0844ms
+2025-12-03 22:50:50.732 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/titlelist - null null
+2025-12-03 22:50:50.732 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetTitleSalaryList (EmployeeManagement.API)'
+2025-12-03 22:50:50.745 +05:30 [INF] Route matched with {action = "GetTitleSalaryList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.List`1[EmployeeManagement.API.DTOs.TitleSalaryDto]]] GetTitleSalaryList() on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:50:50.762 +05:30 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [e].[Title], MIN([e].[Salary]) AS [MinSalary], MAX([e].[Salary]) AS [MaxSalary]
+FROM [EmployeeSalaries] AS [e]
+GROUP BY [e].[Title]
+2025-12-03 22:50:50.764 +05:30 [INF] Executing OkObjectResult, writing value of type 'System.Collections.Generic.List`1[[EmployeeManagement.API.DTOs.TitleSalaryDto, EmployeeManagement.API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-03 22:50:50.766 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetTitleSalaryList (EmployeeManagement.API) in 20.4262ms
+2025-12-03 22:50:50.766 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetTitleSalaryList (EmployeeManagement.API)'
+2025-12-03 22:50:50.767 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/titlelist - 200 null application/json; charset=utf-8 35.5378ms
+2025-12-03 22:51:08.446 +05:30 [INF] Request starting HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - null null
+2025-12-03 22:51:08.446 +05:30 [INF] Executing endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:51:08.446 +05:30 [INF] Route matched with {action = "GetEmployeesList", controller = "EmployeeApi"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetEmployeesList(System.String, Int32, Int32) on controller EmployeeManagement.API.Controllers.EmployeeApiController (EmployeeManagement.API).
+2025-12-03 22:51:08.447 +05:30 [INF] API - Fetching all employees
+2025-12-03 22:51:08.450 +05:30 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Employees] AS [e]
+2025-12-03 22:51:08.454 +05:30 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32), @__p_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [t].[EmployeeId], [t].[Address], [t].[City], [t].[DOB], [t].[ExitDate], [t].[JoinDate], [t].[Name], [t].[Phone], [t].[SSN], [t].[State], [t].[Zip], [e0].[EmployeeSalaryId], [e0].[EmployeeId], [e0].[FromDate], [e0].[Salary], [e0].[Title], [e0].[ToDate]
+FROM (
+    SELECT [e].[EmployeeId], [e].[Address], [e].[City], [e].[DOB], [e].[ExitDate], [e].[JoinDate], [e].[Name], [e].[Phone], [e].[SSN], [e].[State], [e].[Zip]
+    FROM [Employees] AS [e]
+    ORDER BY [e].[EmployeeId]
+    OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY
+) AS [t]
+LEFT JOIN [EmployeeSalaries] AS [e0] ON [t].[EmployeeId] = [e0].[EmployeeId]
+ORDER BY [t].[EmployeeId]
+2025-12-03 22:51:08.454 +05:30 [INF] Fetching all employees
+2025-12-03 22:51:08.455 +05:30 [INF] Executing OkObjectResult, writing value of type 'EmployeeManagement.API.DTOs.EmployeeServiceResponse'.
+2025-12-03 22:51:08.455 +05:30 [INF] Executed action EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API) in 9.1055ms
+2025-12-03 22:51:08.455 +05:30 [INF] Executed endpoint 'EmployeeManagement.API.Controllers.EmployeeApiController.GetEmployeesList (EmployeeManagement.API)'
+2025-12-03 22:51:08.455 +05:30 [INF] Request finished HTTP/1.1 GET http://localhost:5038/api/employeeapi/list?searchString=&page=1&pageSize=10 - 200 null application/json; charset=utf-8 9.9061ms
